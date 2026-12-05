@@ -1,3 +1,3 @@
 # cave-viewer builds the 3D views (python -m caveviewer build caves.json --out site/).
 # Pinned to a commit: trying the underground fixes (cave-viewer 0.9.3, not yet merged) here first.
-cave-viewer @ git+https://github.com/CaveSurveying/cave-viewer@baf046156ca1f7ef11a3356dde2581f59174daea
+cave-viewer @ git+https://github.com/CaveSurveying/cave-viewer@7d858bec4faaa371aa136f46ac7cf9b5d2e37434
