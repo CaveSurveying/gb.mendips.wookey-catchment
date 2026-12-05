@@ -1,0 +1,29 @@
+# Build the 3D views with cave-viewer's reusable workflow and publish them to
+# GitHub Pages, on every push to main or by hand (Actions tab, Run workflow).
+# A pull request is built the same way but not published.
+# Pages' source must be GitHub Actions (Settings > Pages).
+name: Build the 3D views
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || 'pages' }}
+  cancel-in-progress: true
+
+jobs:
+  site:
+    # (the same cave-viewer workflow as the Cheddar catchment's; the viewer itself is requirements.txt's)
+    uses: CaveSurveying/cave-viewer/.github/workflows/build.yml@df3eeb90a85d80ba6e39e99da0b581b1a0e993fc
+    with:
+      config: caves.json
+      apt-packages: survex ghostscript
+      therion-image: ghcr.io/paperclipmonkey/therion:6.4.0   # (Ubuntu's Therion, 6.2, is older)
+      deploy: ${{ github.event_name != 'pull_request' }}

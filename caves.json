@@ -1,0 +1,67 @@
+{
+  "_comment": "The Wookey Hole catchment's caves in 3D, built by cave-viewer (python -m caveviewer build caves.json --out site/). Each cave has its own landing page in its folder (sludge-pit/) and its 3D view in a 3d/ folder of that; the site's root lists them. Each cave's survey: its folder here (from the Cave Registry Data Archive's WookeyCatchment) and its main Therion file. The ground is the Copernicus 30 m DEM for now (the Environment Agency's LiDAR service was refusing requests when this was set up): 'ea' gives the 1 m LiDAR. See cave-viewer's caveviewer/schema.json for every key.",
+  "work": "build",
+  "site": {
+    "index": true,
+    "title": "The Wookey Hole catchment in 3D",
+    "lede": "Caves of the Wookey Hole catchment on Mendip, from the Cave Registry Data Archive's WookeyCatchment survey data, in 3D beneath the ground."
+  },
+  "defaults": {
+    "notice": "The routes are worked out by computer from the survey&rsquo;s centreline: they show which passages join, not how to get through them, and know nothing of the pitches, squeezes, climbs, water or digs on the way. <b>Cave with people who know the way</b>: <a href=\"https://newtocaving.com/\">New to Caving</a> will help you find a club. And <b>always leave a callout</b>: tell someone on the surface where you&rsquo;re going and when you&rsquo;ll be out, and if you&rsquo;re not back, to call 999, ask for the police, then cave rescue.",
+    "notice_short": "&#9888; Not a guide for a trip. Cave with a club, and leave a callout.",
+    "area": "Mendip Hills",
+    "grid": {
+      "offset": [
+        300000,
+        100000
+      ],
+      "_comment": "Therion's export is on the ST 100 km square of the National Grid"
+    },
+    "survey": {
+      "type": "therion",
+      "checkout": ".",
+      "from": "Cave Registry Data Archive, WookeyCatchment"
+    },
+    "data": {
+      "url": "https://www.cave-registry.org.uk/svn/WookeyCatchment/",
+      "label": "the Cave Registry Data Archive (SVN)"
+    },
+    "terrain": {
+      "type": "copernicus",
+      "margin": 250,
+      "cache": null
+    },
+    "drawn": {
+      "type": "therion-svg"
+    },
+    "walls": {
+      "type": "therion"
+    }
+  },
+  "caves": [
+    {
+      "id": "sludge-pit",
+      "name": "Sludge Pit Hole",
+      "path": "sludge-pit/3d",
+      "page": "sludge-pit",
+      "survey": {
+        "dir": "SludgePit",
+        "source": "SludgePit.th"
+      },
+      "area": "Priddy",
+      "credit": "Sludge Pit Hole survey from the Cave Registry Data Archive's <a href=\"https://www.cave-registry.org.uk/svn/WookeyCatchment/SludgePit/\">WookeyCatchment</a> dataset",
+      "data": {
+        "url": "https://www.cave-registry.org.uk/svn/WookeyCatchment/SludgePit/",
+        "label": "the Cave Registry Data Archive (SVN, WookeyCatchment/SludgePit)"
+      },
+      "access": {
+        "url": "https://www.cscc.org.uk/",
+        "label": "the Council of Southern Caving Clubs (its Access Guide has a page for Sludge Pit Hole)"
+      },
+      "registry": {
+        "url": "https://www.mcra.org.uk/registry/registrysearch.php",
+        "label": "the Mendip Cave Registry and Archive"
+      }
+    }
+  ]
+}

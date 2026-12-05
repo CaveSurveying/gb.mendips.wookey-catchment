@@ -1,0 +1,11 @@
+__pycache__/
+.DS_Store
+# what's built from the data: made again by every build
+/build/
+/site/
+# written into each cave's folder by the build
+thconfig.web
+therion.log
+# fetched ground, kept between runs by Actions' cache
+/lidar/
+/proj/
