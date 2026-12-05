@@ -1,0 +1,7 @@
+encoding  utf-8
+# The layout every cave's drawings share (cave-viewer copies "common" into its own).
+# The plan must be drawn to grid north so it lies on the grid in 3D.
+layout common
+north grid
+units metric
+endlayout
